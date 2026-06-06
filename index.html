@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Masterclass | احترف البرمجة بلغة C ومحاكي الذاكرة</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">
+                    <h1>احترف لغة C</h1>
+                    <span>محاكي الذاكرة التفاعلي</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-target="dashboard" onclick="showPanel('dashboard')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    <span>لوحة التحكم الرئيسية</span>
+                </li>
+                
+                <li class="nav-item" data-target="compiler-guide" onclick="showPanel('compiler-guide')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    <span>تثبيت المترجم (Compiler)</span>
+                </li>
+                
+                <li class="nav-header">فصول خارطة الطريق</li>
+                <div id="chapters-list">
+                    <!-- Dynamic sidebar items -->
+                </div>
+            </ul>
+            
+            <!-- User Profile Card -->
+            <div class="user-profile-card">
+                <img class="profile-img" src="zizo.jpg" alt="زيزو الزلاباني">
+                <div class="profile-info">
+                    <span class="profile-name">زيزو الزلاباني</span>
+                    <span class="profile-role">طالب متميز</span>
+                </div>
+            </div>
+            
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span>معدل التقدم الكلي</span>
+                    <span id="progress-text">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- Top bar -->
+            <header class="top-bar">
+                <div class="welcome-info">
+                    <h2>أهلاً بك يا زيزو في رحلة إتقان لغة C</h2>
+                    <p>تعلم البرمجة منخفضة المستوى وافهم كيف يعمل الحاسوب والذاكرة فعلياً.</p>
+                </div>
+                
+                <div class="stats-container">
+                    <button class="btn btn-secondary" id="sidebar-toggle-btn" onclick="toggleSidebar()" style="margin-left: 0.5rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                        <span id="sidebar-toggle-text">إخفاء القائمة</span>
+                    </button>
+                    <div class="stat-card">
+                        <span class="stat-icon">🎓</span>
+                        <div class="stat-data">
+                            <span class="stat-label">المستويات المنجزة</span>
+                            <span class="stat-value" id="stat-completed">0/8</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 1. DASHBOARD PANEL -->
+            <section id="dashboard" class="page-panel active">
+                <div class="dashboard-grid">
+                    <!-- Left: Welcome & Info -->
+                    <div class="glass-card main-intro rtl-text">
+                        <h3>لماذا نتعلم لغة C؟</h3>
+                        <p>لغة C هي الأساس لجميع لغات البرمجة الحديثة (مثل C++, Java, C#, PHP). تم تصميمها في أوائل السبعينيات ولا تزال تتربع على عرش الأنظمة التي تتطلب كفاءة وسرعة فائقة.</p>
+                        <p>من خلال هذه المنصة، قمنا بتبسيط دراسة لغة C لتركز على أهم مفاهيمها: <strong>إدارة الذاكرة والتعامل مع المؤشرات (Pointers)</strong>. يرافقك في كل فصل محاكي ذاكرة RAM تفاعلي يريك كيف تسير الأمور خطوة بخطوة.</p>
+                        
+                        <div class="c-features">
+                            <div class="feature-box">
+                                <h4>⚡ سرعة الأداء</h4>
+                                <p>لغة C تترجم مباشرة إلى لغة الآلة، مما يجعلها قريبة جداً من العتاد (Hardware) وسريعة للغاية.</p>
+                            </div>
+                            <div class="feature-box">
+                                <h4>💾 التحكم بالذاكرة</h4>
+                                <p>تتيح لك لغة C تخصيص وإلغاء تخصيص مساحات الذاكرة يدوياً، لتتعلم هندسة البرمجيات الحقيقية.</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2.5rem;">
+                            <button class="btn btn-primary" onclick="loadChapter(0)">ابدأ التعلم الآن</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Visual Roadmap timeline -->
+                    <div class="roadmap-container rtl-text">
+                        <h3>خارطة الطريق التعليمية</h3>
+                        <div class="roadmap-timeline" id="roadmap-timeline">
+                            <!-- Dynamic Roadmap timeline -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. CHAPTER PANEL -->
+            <section id="chapter" class="page-panel">
+                <div class="glass-card">
+                    <!-- Chapter Header -->
+                    <div class="chapter-header">
+                        <div class="chapter-title-group rtl-text">
+                            <span class="chapter-badge" id="ch-badge">الفصل الأول</span>
+                            <h3 id="ch-title">مقدمة وبنية لغة C</h3>
+                        </div>
+                        <div class="chapter-nav-btns">
+                            <button class="btn btn-secondary" id="btn-toggle-sim" onclick="toggleSimulator()" style="border-color: rgba(0, 242, 254, 0.25); margin-left: 0.5rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                                <span id="toggle-sim-text">إخفاء المحاكي (قراءة فقط)</span>
+                            </button>
+                            <button class="btn btn-secondary" id="btn-prev-chapter">
+                                <span>الفصل السابق</span>
+                            </button>
+                            <button class="btn btn-secondary" id="btn-next-chapter">
+                                <span>الفصل التالي</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Chapter Layout -->
+                    <div class="chapter-body" id="ch-body-layout">
+                        <!-- Left: Lessons Content (RTL) -->
+                        <div class="lesson-content rtl-text">
+                            <p id="ch-intro"></p>
+                            <div id="ch-content"></div>
+                            
+                            <!-- Trigger Quiz Tab -->
+                            <div style="margin-top: 2rem; border-top: 1px solid var(--border-glass); padding-top: 1.5rem;">
+                                <h4>🧠 قيم معلوماتك في هذا الفصل</h4>
+                                <p>أجب عن الأسئلة السريعة لتتأكد من استيعابك للمفاهيم وتحصل على نقاط التقدم.</p>
+                                <button class="btn btn-primary" onclick="showPanel('quiz-panel')">ابدأ الاختبار القصير</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Right: Interactive Sandbox + Visual RAM Simulator -->
+                        <div class="interactive-column">
+                            <!-- Code Editor Simulation -->
+                            <div class="code-sandbox">
+                                <div class="sandbox-header">
+                                    <div class="sandbox-title">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                        <span>محرر الكود والمحاكي التفاعلي</span>
+                                    </div>
+                                    <div class="sandbox-actions">
+                                        <button class="btn btn-primary btn-sm" onclick="startSimulation()">تشغيل المحاكاة</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="stopSimulation()">إيقاف</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="code-editor-area">
+                                    <div class="line-numbers" id="editor-line-numbers">
+                                        1<br>2<br>3<br>4<br>5<br>
+                                    </div>
+                                    <textarea class="code-editor-textarea" id="c-editor" readonly spellcheck="false"></textarea>
+                                </div>
+                                
+                                <div class="simulated-terminal">
+                                    <div class="terminal-header">
+                                        <span>مخرجات شاشة الكونسول (Output Console)</span>
+                                        <span id="sim-step-desc">المحاكاة جاهزة للبدء</span>
+                                    </div>
+                                    <div class="terminal-body" id="term-body"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Visual RAM Simulator -->
+                            <div class="memory-visualizer">
+                                <div class="visualizer-header">
+                                    <div class="visualizer-title">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                                        <span>محاكي الذاكرة العشوائية (Stack & Heap RAM)</span>
+                                    </div>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">عناوين الخلايا بترميز الـ Hex</span>
+                                </div>
+                                
+                                <div class="memory-grid-container" id="mem-grid">
+                                    <!-- Dynamic Memory Slots -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. COMPILER INSTALLATION GUIDE PANEL -->
+            <section id="compiler-guide" class="page-panel">
+                <div class="glass-card rtl-text">
+                    <h3>دليل تثبيت مترجم لغة C (GCC / MinGW) على Windows</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">لكتابة وتشغيل برامج C على حاسوبك الشخصي خارج هذا المحاكي، تحتاج إلى تثبيت مترجم (Compiler) مثل GCC. إليك الطريقة المثالية والمعتمدة رسمياً:</p>
+                    
+                    <div class="guide-tabs">
+                        <button class="guide-tab-btn active" id="tab-btn-msys" onclick="switchGuideTab('msys')">الخطوة 1: تثبيت MSYS2 (المترجم)</button>
+                        <button class="guide-tab-btn" id="tab-btn-vscode" onclick="switchGuideTab('vscode')">الخطوة 2: إعداد VS Code (المحرر)</button>
+                    </div>
+                    
+                    <!-- MSYS2 Installation Guide -->
+                    <ul class="guide-step-list" id="guide-list-msys">
+                        <li class="guide-step-card">
+                            <div class="guide-step-number">1</div>
+                            <h4>تحميل ملف التثبيت</h4>
+                            <p>توجه إلى الموقع الرسمي لـ <strong>MSYS2</strong> وحمل مثبت Windows مباشرة:</p>
+                            <a href="https://www.msys2.org/" target="_blank" class="btn btn-primary btn-sm" style="display: inline-flex; margin-top: 0.5rem;">انقر لزيارة موقع MSYS2 وتحميله</a>
+                        </li>
+                        
+                        <li class="guide-step-card">
+                            <div class="guide-step-number">2</div>
+                            <h4>التنصيب الافتراضي</h4>
+                            <p>قم بتشغيل ملف التثبيت المُنزل، واضغط Next في جميع المراحل (سيتم تثبيته افتراضياً في المجلد <code>C:\msys64</code>).</p>
+                        </li>
+                        
+                        <li class="guide-step-card">
+                            <div class="guide-step-number">3</div>
+                            <h4>تثبيت حزمة أدوات GCC (MinGW-w64)</h4>
+                            <p>عند انتهاء التثبيت، ستفتح لك شاشة سوداء (MSYS2 Terminal). اكتب الأمر التالي فيها واضغط Enter لتثبيت مترجم GCC وأدوات بناء الأكواد بالكامل:</p>
+                            <div class="guide-code-block">
+                                <span id="cmd-install">pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain</span>
+                                <button class="copy-btn" onclick="copyCode('cmd-install')">نسخ الأمر</button>
+                            </div>
+                            <p style="font-size: 0.82rem; color: var(--accent-yellow); margin-top: 0.5rem;">💡 سيطلب منك تأكيد التثبيت، اضغط Enter للموافقة على تثبيت كافة الأدوات (All) ثم اكتب Y واضغط Enter للبدء.</p>
+                        </li>
+                        
+                        <li class="guide-step-card">
+                            <div class="guide-step-number">4</div>
+                            <h4>إضافة المترجم لمتغيرات البيئة (PATH)</h4>
+                            <p>لكي تتمكن من تشغيل المترجم من أي مكان في جهازك، يجب إضافته للـ PATH:</p>
+                            <p>1. ابحث في قائمة ابدأ عن: <strong>"Edit the system environment variables"</strong> وافتحها.<br>
+                            2. اضغط على زر <strong>Environment Variables</strong> في الأسفل.<br>
+                            3. ضمن قسم <strong>System variables</strong>، ابحث عن متغير باسم <strong>Path</strong> واضغط عليه مرتين (Edit).<br>
+                            4. اضغط على زر <strong>New</strong> وأضف المسار التالي: <code>C:\msys64\ucrt64\bin</code> ثم اضغط OK لجميع النوافذ.</p>
+                        </li>
+                        
+                        <li class="guide-step-card">
+                            <div class="guide-step-number">5</div>
+                            <h4>التحقق من نجاح التثبيت</h4>
+                            <p>افتح نافذة PowerShell أو CMD جديدة في جهازك، واكتب الأمر التالي للتأكد من أن المترجم يعمل:</p>
+                            <div class="guide-code-block">
+                                <span id="cmd-test">gcc --version</span>
+                                <button class="copy-btn" onclick="copyCode('cmd-test')">نسخ الأمر</button>
+                            </div>
+                            <p style="font-size: 0.85rem; color: var(--accent-green); margin-top: 0.5rem;">إذا ظهر لك نص يحتوي على رقم الإصدار (مثل gcc 13.x.x)، فهذا يعني أن المترجم مثبت وجاهز للعمل بنجاح تام!</p>
+                        </li>
+                    </ul>
+                    
+                    <!-- VS Code setup Guide -->
+                    <ul class="guide-step-list" id="guide-list-vscode" style="display: none;">
+                        <li class="guide-step-card">
+                            <div class="guide-step-number">1</div>
+                            <h4>تثبيت VS Code والإضافة الرسمية لـ C++</h4>
+                            <p>إذا لم تكن تملك محرر Visual Studio Code، قم بتحميله مجاناً من موقعه الرسمي. ثم افتحه وتوجه لقسم الإضافات (Extensions) وابحث عن إضافة **C/C++** الرسمية من Microsoft وقم بتثبيتها.</p>
+                        </li>
+                        
+                        <li class="guide-step-card">
+                            <div class="guide-step-number">2</div>
+                            <h4>تثبيت إضافة تشغيل الأكواد السريع</h4>
+                            <p>ننصحك أيضاً بتثبيت إضافة تسمى **Code Runner**. هذه الإضافة تمنحك زراً صغيراً في الزاوية العلوية (مربع تشغيل ⚙️) يتيح لك ترجمة وتشغيل أي كود C بضغطة زر واحدة.</p>
+                        </li>
+                        
+                        <li class="guide-step-card">
+                            <div class="guide-step-number">3</div>
+                            <h4>كتابة وتشغيل أول ملف C</h4>
+                            <p>1. قم بإنشاء ملف جديد باسم <code>hello.c</code> (تأكد من اللاحقة <code>.c</code>).<br>
+                            2. اكتب كود "Hello World" الذي تعلمناه في الفصل الأول داخل الملف.<br>
+                            3. اضغط بيمين الفأرة في أي مكان داخل الملف واختر <strong>Run Code</strong> (أو اضغط Ctrl+Alt+N). ستشاهد المخرجات تظهر فوراً في لوحة Terminal بالأسفل!</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- 4. QUIZ PANEL -->
+            <section id="quiz-panel" class="page-panel">
+                <div class="quiz-container rtl-text">
+                    <div class="quiz-card">
+                        <!-- Questions Panel -->
+                        <div id="quiz-question-panel">
+                            <div class="quiz-progress-text" id="quiz-progress-txt">السؤال 1 من 2</div>
+                            <div class="quiz-progress-bar">
+                                <div class="quiz-progress-fill" id="quiz-progress-bar-fill"></div>
+                            </div>
+                            
+                            <div class="quiz-question" id="quiz-q-text">السؤال سيظهر هنا؟</div>
+                            
+                            <div class="quiz-options" id="quiz-options-container">
+                                <!-- Dynamic Options -->
+                            </div>
+                            
+                            <!-- Explanation Panel (Hidden initially) -->
+                            <div class="quiz-explanation" id="quiz-exp">
+                                الشرح والتعليق على الإجابة.
+                            </div>
+                            
+                            <div style="text-align: left;">
+                                <button class="btn btn-primary btn-disabled" id="quiz-action-btn">تحقق من الإجابة</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Score Panel -->
+                        <div id="quiz-score-panel" class="quiz-score-screen">
+                            <div class="score-emoji" id="quiz-emoji">🏆</div>
+                            <div class="score-title" id="quiz-score-title">عمل ممتاز!</div>
+                            <p id="quiz-score-details">لقد أجبت بشكل صحيح على 2 من أصل 2 أسئلة.</p>
+                            <div class="score-percentage" id="quiz-pct">100%</div>
+                            
+                            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                                <button class="btn btn-primary" onclick="showPanel('chapter')">العودة للدرس</button>
+                                <button class="btn btn-secondary" onclick="initQuiz()">إعادة الاختبار</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
